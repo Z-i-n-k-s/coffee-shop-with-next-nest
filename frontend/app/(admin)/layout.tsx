@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useAuth } from "../hooks/use-auth";
@@ -15,13 +16,9 @@ export default function AdminLayout({
 }>) {
   const router = useRouter();
 
-  const {
-    user,
-    loading,
-  } = useAuth();
+  const { user, loading } = useAuth();
 
-  const [checkingHistory, setCheckingHistory] =
-    useState(false);
+  const [checkingHistory, setCheckingHistory] = useState(false);
 
   useEffect(() => {
     if (loading) {
@@ -50,9 +47,7 @@ export default function AdminLayout({
         }
 
         if (response.user.role === "USER") {
-          router.replace(
-            getDashboardRoute(response.user.role),
-          );
+          router.replace(getDashboardRoute(response.user.role));
           return;
         }
 
@@ -68,33 +63,34 @@ export default function AdminLayout({
       validateAuth();
     }
 
-    window.addEventListener(
-      "pageshow",
-      handlePageShow,
-    );
+    window.addEventListener("pageshow", handlePageShow);
 
     return () => {
-      window.removeEventListener(
-        "pageshow",
-        handlePageShow,
-      );
+      window.removeEventListener("pageshow", handlePageShow);
     };
   }, [router]);
 
-  if (
-    loading ||
-    checkingHistory ||
-    !user ||
-    user.role !== "ADMIN"
-  ) {
+  if (loading || checkingHistory || !user || user.role !== "ADMIN") {
     return (
       <main className="flex min-h-screen items-center justify-center">
-        <p className="text-sm text-gray-500">
-          Checking authentication...
-        </p>
+        <p className="text-sm text-gray-500">Checking authentication...</p>
       </main>
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      {/* Branch testing navigation */}
+      <nav className="border-b border-gray-200 bg-white px-6 py-3">
+        <Link
+          href="/branches"
+          className="text-sm font-medium text-gray-700 hover:text-black"
+        >
+          Branches
+        </Link>
+      </nav>
+
+      {children}
+    </>
+  );
 }

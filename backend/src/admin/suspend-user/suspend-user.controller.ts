@@ -1,11 +1,4 @@
-import {
-  Body,
-  Controller,
-  Param,
-  Patch,
-  Req,
-  UseGuards,
-} from '@nestjs/common';
+import { Body, Controller, Param, Patch, Req, UseGuards } from '@nestjs/common';
 
 import { AuthGuard } from '../../auth/guards/auth.guard';
 import type { AuthenticatedRequest } from '../../auth/guards/auth.guard';
@@ -18,9 +11,7 @@ import { SuspendUserService } from './suspend-user.service';
 @Controller('admin/users')
 @UseGuards(AuthGuard, AdminGuard)
 export class SuspendUserController {
-  constructor(
-    private readonly suspendUserService: SuspendUserService,
-  ) {}
+  constructor(private readonly suspendUserService: SuspendUserService) {}
 
   @Patch(':userId/suspend')
   suspendUser(
@@ -40,9 +31,6 @@ export class SuspendUserController {
     @Param('userId') userId: string,
     @Req() request: AuthenticatedRequest,
   ) {
-    return this.suspendUserService.unsuspendUser(
-      userId,
-      request.user.id,
-    );
+    return this.suspendUserService.unsuspendUser(userId, request.user.id);
   }
 }

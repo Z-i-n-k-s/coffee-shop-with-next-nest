@@ -10,13 +10,10 @@ import type { AuthenticatedRequest } from '../../auth/guards/auth.guard';
 @Injectable()
 export class AdminGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
-    const request =
-      context.switchToHttp().getRequest<AuthenticatedRequest>();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     if (request.user.role !== 'ADMIN') {
-      throw new ForbiddenException(
-        'Administrator access required.',
-      );
+      throw new ForbiddenException('Administrator access required.');
     }
 
     return true;

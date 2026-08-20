@@ -6,11 +6,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
-import {
-  User,
-  UserDocument,
-  UserRole,
-} from '../../users/schemas/user.schema';
+import { User, UserDocument, UserRole } from '../../users/schemas/user.schema';
 
 @Injectable()
 export class ChangeRoleService {
@@ -19,15 +15,9 @@ export class ChangeRoleService {
     private readonly userModel: Model<UserDocument>,
   ) {}
 
-  async changeRole(
-    userId: string,
-    role: UserRole,
-    adminId: string,
-  ) {
+  async changeRole(userId: string, role: UserRole, adminId: string) {
     if (userId === adminId) {
-      throw new ForbiddenException(
-        'You cannot change your own role.',
-      );
+      throw new ForbiddenException('You cannot change your own role.');
     }
 
     const user = await this.userModel.findById(userId);

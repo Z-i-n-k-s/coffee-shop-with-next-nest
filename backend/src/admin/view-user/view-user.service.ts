@@ -14,9 +14,7 @@ export class ViewUserService {
   async getUser(userId: string) {
     const user = await this.userModel
       .findById(userId)
-      .select(
-        '_id name email role isActive createdAt updatedAt',
-      )
+      .select('_id name email role isActive createdAt updatedAt')
       .lean();
 
     if (!user) {

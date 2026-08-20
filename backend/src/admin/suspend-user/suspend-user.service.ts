@@ -12,21 +12,15 @@ import { AuthSessionService } from '../../auth/common/auth-session.service';
 @Injectable()
 export class SuspendUserService {
   constructor(
-  @InjectModel(User.name)
-  private readonly userModel: Model<UserDocument>,
+    @InjectModel(User.name)
+    private readonly userModel: Model<UserDocument>,
 
-  private readonly authSessionService: AuthSessionService,
-) {}
+    private readonly authSessionService: AuthSessionService,
+  ) {}
 
-  async suspendUser(
-    userId: string,
-    adminId: string,
-    reason?: string,
-  ) {
+  async suspendUser(userId: string, adminId: string, reason?: string) {
     if (userId === adminId) {
-      throw new ForbiddenException(
-        'You cannot suspend your own account.',
-      );
+      throw new ForbiddenException('You cannot suspend your own account.');
     }
 
     const user = await this.userModel.findById(userId);
@@ -46,9 +40,7 @@ export class SuspendUserService {
     user.isActive = false;
 
     await user.save();
-    await this.authSessionService.revokeAllUserSessions(
-  userId,
-);
+    await this.authSessionService.revokeAllUserSessions(userId);
 
     return {
       message: 'User suspended successfully.',
@@ -58,14 +50,9 @@ export class SuspendUserService {
     };
   }
 
-  async unsuspendUser(
-    userId: string,
-    adminId: string,
-  ) {
+  async unsuspendUser(userId: string, adminId: string) {
     if (userId === adminId) {
-      throw new ForbiddenException(
-        'You cannot unsuspend your own account.',
-      );
+      throw new ForbiddenException('You cannot unsuspend your own account.');
     }
 
     const user = await this.userModel.findById(userId);

@@ -2,10 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
-import {
-  User,
-  UserDocument,
-} from '../../users/schemas/user.schema';
+import { User, UserDocument } from '../../users/schemas/user.schema';
 
 @Injectable()
 export class ListUsersService {
@@ -17,9 +14,7 @@ export class ListUsersService {
   async listUsers() {
     return this.userModel
       .find()
-      .select(
-        '_id name email role isActive createdAt updatedAt',
-      )
+      .select('_id name email role isActive createdAt updatedAt')
       .sort({ createdAt: -1 })
       .lean();
   }

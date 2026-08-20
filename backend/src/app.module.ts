@@ -9,24 +9,23 @@ import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
-  ConfigModule.forRoot({
-    isGlobal: true,
-  }),
-
-  MongooseModule.forRootAsync({
-    imports: [ConfigModule],
-    inject: [ConfigService],
-    useFactory: (configService: ConfigService) => ({
-      uri: configService.getOrThrow<string>('MONGODB_URI'),
+    ConfigModule.forRoot({
+      isGlobal: true,
     }),
-  }),
 
-  AdminModule,
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.getOrThrow<string>('MONGODB_URI'),
+      }),
+    }),
 
-  UsersModule,
-  AuthModule,
+    AdminModule,
 
-],
+    UsersModule,
+    AuthModule,
+  ],
   controllers: [HealthController],
   providers: [],
 })

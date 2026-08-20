@@ -1,9 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Get, Param, UseGuards } from '@nestjs/common';
 
 import { AuthGuard } from '../../auth/guards/auth.guard';
 
@@ -14,9 +9,7 @@ import { ViewUserService } from './view-user.service';
 @Controller('admin/users')
 @UseGuards(AuthGuard, AdminGuard)
 export class ViewUserController {
-  constructor(
-    private readonly viewUserService: ViewUserService,
-  ) {}
+  constructor(private readonly viewUserService: ViewUserService) {}
 
   @Get(':userId')
   getUser(@Param('userId') userId: string) {

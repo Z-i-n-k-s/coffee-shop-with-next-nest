@@ -2,11 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
-import {
-  User,
-  UserDocument,
-  UserRole,
-} from '../../users/schemas/user.schema';
+import { User, UserDocument, UserRole } from '../../users/schemas/user.schema';
 
 @Injectable()
 export class DashboardService {
@@ -16,12 +12,7 @@ export class DashboardService {
   ) {}
 
   async getDashboard() {
-    const [
-      total,
-      active,
-      suspended,
-      admins,
-    ] = await Promise.all([
+    const [total, active, suspended, admins] = await Promise.all([
       this.userModel.countDocuments(),
 
       this.userModel.countDocuments({
